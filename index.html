@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="SkillMe — a fast, mobile-first sports marble shooter optimized for Pi Browser." />
+  <title>SkillMe | Pi Browser Game</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="loadingScreen" class="screen active">
+      <div class="brand-mark">🏆</div>
+      <h1>SkillMe</h1>
+      <p>Sports marble shooter built for Pi Browser.</p>
+      <div class="loader"><span></span></div>
+      <small>Fast-loading • mobile-first • Firebase + Pi ready</small>
+    </div>
+
+    <div id="menuScreen" class="screen hidden">
+      <header class="menu-header glass">
+        <div>
+          <h1>SkillMe</h1>
+          <p>Match, combo, survive.</p>
+        </div>
+        <button id="loginBtn" class="btn btn-secondary">Login with Pi</button>
+      </header>
+
+      <section class="player-strip glass">
+        <div>
+          <span class="label">Player</span>
+          <strong id="playerName">Guest Player</strong>
+        </div>
+        <div>
+          <span class="label">Coins</span>
+          <strong id="menuCoins">0</strong>
+        </div>
+        <div>
+          <span class="label">Unlocked Level</span>
+          <strong id="menuLevel">1</strong>
+        </div>
+      </section>
+
+      <section class="mode-grid">
+        <button class="mode-card glass" data-mode="classic">
+          <h2>Classic</h2>
+          <p>50+ handcrafted-feeling procedural levels with unlocks and obstacles.</p>
+        </button>
+        <button class="mode-card glass" data-mode="challenge">
+          <h2>Challenge</h2>
+          <p>Race the timer, build combos, and chase the daily board.</p>
+        </button>
+        <button class="mode-card glass" data-mode="endless">
+          <h2>Endless</h2>
+          <p>Infinite survival with scaling speed and escalating pressure.</p>
+        </button>
+      </section>
+
+      <section class="menu-panels">
+        <div class="panel glass">
+          <div class="panel-title-row">
+            <h3>Rewards</h3>
+            <span id="dailyStatus" class="pill">Ready</span>
+          </div>
+          <div class="reward-actions">
+            <button id="dailyRewardBtn" class="btn">Claim Daily Reward</button>
+            <button id="spinBtn" class="btn btn-secondary">Spin Wheel</button>
+          </div>
+          <div id="spinResult" class="muted">Spin for coins, score boosters, and freeze power.</div>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-title-row">
+            <h3>Leaderboard</h3>
+            <button id="refreshBoardBtn" class="link-btn">Refresh</button>
+          </div>
+          <div class="tabs">
+            <button class="tab active" data-board="global">Global</button>
+            <button class="tab" data-board="daily">Daily</button>
+          </div>
+          <ol id="leaderboardList" class="leaderboard-list"></ol>
+        </div>
+      </section>
+
+      <section class="panel glass small-print">
+        <h3>Pi + Firebase Setup</h3>
+        <p>
+          Add your Firebase config in <code>firebase.js</code> and deploy on Netlify or inside Pi Browser.
+          Pi login auto-detects <code>window.Pi</code> and gracefully falls back to guest mode.
+        </p>
+      </section>
+    </div>
+
+    <div id="gameScreen" class="hidden">
+      <canvas id="gameCanvas" aria-label="SkillMe game canvas"></canvas>
+
+      <div id="hud" class="glass">
+        <div class="hud-block">
+          <span class="label">Score</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="hud-block">
+          <span class="label">Coins</span>
+          <strong id="coinValue">0</strong>
+        </div>
+        <div class="hud-block compact">
+          <span class="label">Current</span>
+          <strong id="currentBall">Football</strong>
+        </div>
+        <div class="hud-block compact">
+          <span class="label">Next</span>
+          <strong id="nextBall">Basketball</strong>
+        </div>
+        <div class="hud-block compact">
+          <span class="label">Combo</span>
+          <strong id="comboValue">x1.0</strong>
+        </div>
+        <button id="pauseBtn" class="icon-btn" title="Pause">⏸</button>
+      </div>
+
+      <div id="bottomBar" class="glass">
+        <button id="swapBtn" class="btn">Swap</button>
+        <div class="center-status">
+          <span id="levelLabel">Level 1</span>
+          <span id="modeLabel">Classic</span>
+        </div>
+        <button id="menuBtn" class="btn btn-secondary">Menu</button>
+      </div>
+
+      <div id="toastLayer"></div>
+      <div id="comboBurst" class="combo-burst hidden">Combo x2</div>
+    </div>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="modal glass">
+        <h2 id="overlayTitle">Paused</h2>
+        <p id="overlayMessage">Take a breather. Your run is safe.</p>
+        <div class="modal-actions">
+          <button id="overlayPrimary" class="btn">Resume</button>
+          <button id="overlaySecondary" class="btn btn-secondary">Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.FIREBASE_CONFIG = window.FIREBASE_CONFIG || {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+    window.SKILLME_PI_SANDBOX = window.SKILLME_PI_SANDBOX ?? true;
+  </script>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
